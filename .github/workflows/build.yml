@@ -1,0 +1,25 @@
+name: Compilar Marea
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ziglang
+      - run: python installer/build.py
+      - uses: actions/upload-artifact@v4
+        id: subida
+        with:
+          name: instalador-sin-firmar
+          path: dist/Instalar Marea.exe
+      # Cuando SignPath Foundation apruebe el proyecto, aqui se agrega el paso de firma
+      # (signpath/github-action-submit-signing-request) con las claves del repositorio.

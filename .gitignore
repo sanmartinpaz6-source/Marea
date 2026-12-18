@@ -1,0 +1,6 @@
+dist/
+installer/datos.h
+installer/carga.h
+installer/*.res
+installer/Marea.exe
+*.pdb
